@@ -1,0 +1,22 @@
+{
+  "name": "mongo-api-wrapper-demo",
+  "version": "1.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "MongoDB-backed logistics API for demonstrating Power BI incremental refresh.",
+  "engines": {
+    "node": ">=22.9.0"
+  },
+  "scripts": {
+    "start": "node --env-file-if-exists=.env src/server.js",
+    "seed:next": "node --env-file-if-exists=.env src/seed-next.js",
+    "seed:year": "node --env-file-if-exists=.env src/seed-year.js",
+    "test": "node --test",
+    "check": "node --check src/server.js && node --check src/database.js && node --check src/api.js && node --check src/dates.js && node --check src/fixtures.js && node --check src/seed-next.js && node --check src/seed-year.js && node --check src/management.js && node --check public/manage.js"
+  },
+  "dependencies": {
+    "mongodb": "^7.9.1",
+    "mongodb-memory-server-core": "^11.4.0"
+  }
+}

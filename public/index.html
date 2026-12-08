@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Shipment demo manager</title>
+  <link rel="stylesheet" href="/manage.css">
+  <script src="/manage.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <p class="eyebrow">MongoDB + REST + Power BI</p>
+      <h1>Shipment demo manager</h1>
+      <p>Generate fictitious shipments to demonstrate incremental refresh. No data grid required.</p>
+    </header>
+
+    <section aria-labelledby="access-heading">
+      <h2 id="access-heading">Management access</h2>
+      <form id="connect-form">
+        <label for="token">Management token</label>
+        <div class="access-row">
+          <input id="token" type="password" required autocomplete="off" spellcheck="false">
+          <button type="submit">Connect</button>
+        </div>
+        <p class="hint">Use ADMIN_TOKEN, or the value in .data\admin-token.txt locally.
+          The reporting API token cannot generate data. This page does not store your token.</p>
+      </form>
+    </section>
+
+    <div id="workspace" hidden>
+      <section aria-labelledby="summary-heading">
+        <div class="section-heading">
+          <h2 id="summary-heading">Current data store</h2>
+          <button id="refresh" type="button" class="secondary">Refresh summary</button>
+        </div>
+        <dl class="stats">
+          <div><dt>Documents</dt><dd id="documents">0</dd></div>
+          <div><dt>Earliest report date (UTC)</dt><dd id="earliest">No records</dd></div>
+          <div><dt>Latest report date (UTC)</dt><dd id="latest">No records</dd></div>
+        </dl>
+      </section>
+
+      <section aria-labelledby="clear-heading" class="danger-zone">
+        <h2 id="clear-heading">Start over: clear demo data</h2>
+        <p>Optional: remove every shipment and generation-batch record before populating
+          a new range below. This cannot be undone. Data is never cleared automatically
+          when the app or this page starts.</p>
+        <form id="clear-form">
+          <fieldset id="clear-fields">
+            <label for="clear-confirmation">Type CLEAR to confirm deletion of all demo records</label>
+            <div class="access-row">
+              <input id="clear-confirmation" type="text" required pattern="CLEAR"
+                autocomplete="off" spellcheck="false" placeholder="CLEAR">
+              <button type="submit" class="danger">Clear demo data</button>
+            </div>
+          </fieldset>
+        </form>
+        <p class="hint">Only this app's shipment and generation-batch records are removed;
+          indexes, credentials, and unrelated collections are preserved. Clearing MongoDB
+          does not clear an existing Power BI Import model. Reinitialize its historical
+          partitions if you are replacing historical data.</p>
+      </section>
+
+      <section aria-labelledby="generate-heading">
+        <h2 id="generate-heading">Generate shipments</h2>
+        <p>Add a specific number of records within a UTC date range. Daily volumes vary.
+          Generation appends records; it never deletes or replaces existing documents.</p>
+        <form id="generate-form">
+          <fieldset id="generation-fields">
+            <div class="fields">
+              <div>
+                <label for="start-date">Start date (inclusive, UTC)</label>
+                <input id="start-date" type="date" required min="0001-01-01" max="9998-12-31">
+              </div>
+              <div>
+                <label for="end-date">End date (exclusive, UTC)</label>
+                <input id="end-date" type="date" required min="0001-01-02" max="9999-12-31">
+              </div>
+              <div>
+                <label for="count">Documents to add</label>
+                <input id="count" type="number" required min="1" max="100000" step="1" value="20000">
+              </div>
+            </div>
+            <p class="hint">For all of 2026, use January 1, 2026 through January 1, 2027.
+              Maximum 100,000 records and 3,660 days per generation.
+              Small totals can leave some days empty.</p>
+            <div class="actions">
+              <button type="submit">Generate records</button>
+              <button id="recent" type="button" class="secondary">Use last 7 UTC days</button>
+            </div>
+          </fieldset>
+        </form>
+        <p class="hint">Each successful click adds a new batch, even for an overlapping range.
+          For a Power BI Service demonstration, add records inside the model's current
+          refresh window. Future-dated records will not appear until that window reaches them.</p>
+      </section>
+
+      <section aria-labelledby="today-heading">
+        <h2 id="today-heading">Add records today</h2>
+        <p>Simulate new shipments arriving right now. Records use the server's current
+          UTC timestamp, not a future time later today.</p>
+        <form id="today-form">
+          <fieldset id="today-fields">
+            <label for="today-count">Documents to add now</label>
+            <div class="access-row">
+              <input id="today-count" type="number" required min="1" max="100000" step="1" value="100">
+              <button type="submit">Add records today</button>
+            </div>
+          </fieldset>
+        </form>
+        <p class="hint">Then trigger Refresh now in Power BI Service.
+          Ensure the policy refreshes today's partition and does not enable
+          "Only refresh complete days." This action adds database records;
+          it does not trigger Power BI refresh itself.</p>
+      </section>
+    </div>
+    <p id="message" role="status" aria-live="polite">Enter your management token to begin.</p>
+  </main>
+</body>
+</html>

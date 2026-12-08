@@ -1,0 +1,9 @@
+{
+  "alwaysOn": true,
+  "appCommandLine": "node src/server.js",
+  "ftpsState": "Disabled",
+  "minTlsVersion": "1.2",
+  "scmMinTlsVersion": "1.2",
+  "http20Enabled": true,
+  "healthCheckPath": "/health"
+}

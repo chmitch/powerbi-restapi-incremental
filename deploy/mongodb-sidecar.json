@@ -1,0 +1,14 @@
+[
+  {
+    "name": "mongodb",
+    "properties": {
+      "image": "docker.io/library/mongo:8.2.6",
+      "isMain": false,
+      "authType": "Anonymous",
+      "targetPort": "27017",
+      "startUpCommand": "mongod --bind_ip 127.0.0.1 --port 27017 --wiredTigerCacheSizeGB 0.25 --dbpath /data/db",
+      "environmentVariables": [],
+      "volumeMounts": []
+    }
+  }
+]
